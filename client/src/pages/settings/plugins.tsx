@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAppStore } from "@/lib/store";
-import { Box, Lock, CheckCircle2, AlertCircle } from "lucide-react";
+import { Box, Lock, CheckCircle2, AlertCircle, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const AVAILABLE_PLUGINS = [
@@ -68,10 +68,10 @@ export default function PluginsPage() {
 
   return (
     <AppLayout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Plugin Store</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-3xl font-bold tracking-tight text-gradient">Plugin Store</h1>
+          <p className="text-muted-foreground mt-1">
             Extend your platform with additional modules and integrations.
           </p>
         </div>
@@ -83,49 +83,55 @@ export default function PluginsPage() {
             const isActive = status === 'active';
 
             return (
-              <Card key={plugin.id} className={isLocked ? "opacity-75 bg-muted/50 border-dashed" : ""}>
+              <Card key={plugin.id} className={`glass-card border-white/5 transition-all duration-300 hover:scale-[1.02] ${isLocked ? "opacity-75 bg-muted/20 border-dashed" : "hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10"}`}>
                 <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                      <Box className="h-6 w-6" />
+                  <div className="flex items-start justify-between mb-4">
+                    <div className={`h-12 w-12 rounded-2xl flex items-center justify-center transition-colors ${
+                      isActive ? "bg-emerald-500/20 text-emerald-500" : 
+                      isLocked ? "bg-muted/50 text-muted-foreground" : 
+                      "bg-primary/20 text-primary"
+                    }`}>
+                      {plugin.type === 'premium' && !isLocked && !isActive ? <Sparkles className="h-6 w-6" /> : <Box className="h-6 w-6" />}
                     </div>
                     {isLocked ? (
-                      <Badge variant="outline" className="bg-background">
+                      <Badge variant="outline" className="bg-background/50 border-muted">
                         <Lock className="mr-1 h-3 w-3" />
                         Locked
                       </Badge>
                     ) : isActive ? (
-                      <Badge variant="default" className="bg-green-600 hover:bg-green-700">
+                      <Badge variant="default" className="bg-emerald-600/20 text-emerald-500 border-emerald-500/20 hover:bg-emerald-600/30">
                         <CheckCircle2 className="mr-1 h-3 w-3" />
                         Installed
                       </Badge>
                     ) : (
-                      <Badge variant="secondary">Available</Badge>
+                      <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">Available</Badge>
                     )}
                   </div>
-                  <CardTitle className="mt-4">{plugin.name}</CardTitle>
-                  <CardDescription className="h-10 line-clamp-2">
+                  <CardTitle className="text-xl">{plugin.name}</CardTitle>
+                  <CardDescription className="h-10 line-clamp-2 mt-2 leading-relaxed">
                     {plugin.description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex items-center text-sm text-muted-foreground gap-4">
-                    <span>v{plugin.version}</span>
-                    <span>•</span>
-                    <span>{plugin.price}</span>
+                  <div className="flex items-center text-sm font-medium text-muted-foreground gap-4 bg-background/30 p-2 rounded-lg border border-white/5">
+                    <span className="text-xs uppercase tracking-wider opacity-70">Version</span>
+                    <span className="text-foreground">{plugin.version}</span>
+                    <span className="w-px h-3 bg-white/10 mx-auto" />
+                    <span className="text-xs uppercase tracking-wider opacity-70">Price</span>
+                    <span className="text-foreground">{plugin.price}</span>
                   </div>
                 </CardContent>
                 <CardFooter>
                   {isLocked ? (
-                    <Button className="w-full" variant="outline" onClick={() => handleUpgrade(plugin.name)}>
+                    <Button className="w-full bg-background/50 hover:bg-background border border-white/10" variant="outline" onClick={() => handleUpgrade(plugin.name)}>
                       Unlock Feature
                     </Button>
                   ) : isActive ? (
-                    <Button className="w-full" variant="secondary" disabled>
-                      Installed
+                    <Button className="w-full bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 border border-emerald-500/20" variant="ghost" disabled>
+                      Active Module
                     </Button>
                   ) : (
-                    <Button className="w-full" onClick={() => handleInstall(plugin.name)}>
+                    <Button className="w-full bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20" onClick={() => handleInstall(plugin.name)}>
                       Install Module
                     </Button>
                   )}

@@ -23,7 +23,6 @@ export function StoreSelector() {
 
   if (!currentTenant) return null;
 
-  // Auto-select first store if none selected
   if (!currentStore && currentTenant.stores.length > 0) {
     setStore(currentTenant.stores[0])
   }
@@ -37,18 +36,18 @@ export function StoreSelector() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between border-sidebar-border bg-sidebar text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          className="w-full justify-between bg-sidebar-accent/10 border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-all duration-200"
         >
           <div className="flex items-center gap-2 truncate">
-            <StoreIcon className="h-4 w-4 shrink-0 opacity-50" />
+            <StoreIcon className="h-4 w-4 shrink-0 opacity-70" />
             <span className="truncate">{selectedStore?.name}</span>
           </div>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
-        <Command>
-          <CommandInput placeholder="Search store..." />
+      <PopoverContent className="w-[200px] p-0 border-sidebar-border bg-sidebar text-sidebar-foreground">
+        <Command className="bg-transparent">
+          <CommandInput placeholder="Search store..." className="h-9" />
           <CommandList>
             <CommandEmpty>No store found.</CommandEmpty>
             <CommandGroup heading="Active Stores">
@@ -60,6 +59,7 @@ export function StoreSelector() {
                     setStore(store)
                     setOpen(false)
                   }}
+                  className="aria-selected:bg-sidebar-accent aria-selected:text-sidebar-accent-foreground"
                 >
                   <Check
                     className={cn(

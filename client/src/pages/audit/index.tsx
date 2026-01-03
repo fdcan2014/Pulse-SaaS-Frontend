@@ -33,31 +33,31 @@ export default function AuditLogPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Audit Logs</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-3xl font-bold tracking-tight text-gradient">Audit Logs</h1>
+            <p className="text-muted-foreground mt-1">
               Track and monitor system activity across your organization.
             </p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="glass-card hover:bg-primary/20 hover:text-primary transition-all">
               <Download className="mr-2 h-4 w-4" />
               Export
             </Button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-card p-4 rounded-lg border">
+        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between glass-panel p-4 rounded-xl border border-white/5">
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
               placeholder="Search logs..."
-              className="pl-8"
+              className="pl-9 bg-background/50 border-white/10 focus:border-primary/50"
             />
           </div>
           <div className="flex gap-2 w-full sm:w-auto">
             <Select defaultValue="all">
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-[150px] bg-background/50 border-white/10">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent>
@@ -67,40 +67,44 @@ export default function AuditLogPage() {
                 <SelectItem value="error">Error</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="outline" size="icon">
+            <Button variant="outline" size="icon" className="bg-background/50 border-white/10 hover:bg-primary/20">
               <Filter className="h-4 w-4" />
             </Button>
           </div>
         </div>
 
-        <div className="rounded-md border bg-card">
+        <div className="rounded-xl border border-white/5 glass-card overflow-hidden">
           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Timestamp</TableHead>
-                <TableHead>Action</TableHead>
-                <TableHead>User</TableHead>
-                <TableHead>IP Address</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Details</TableHead>
+            <TableHeader className="bg-white/5">
+              <TableRow className="border-white/5 hover:bg-transparent">
+                <TableHead className="text-muted-foreground font-semibold">Timestamp</TableHead>
+                <TableHead className="text-muted-foreground font-semibold">Action</TableHead>
+                <TableHead className="text-muted-foreground font-semibold">User</TableHead>
+                <TableHead className="text-muted-foreground font-semibold">IP Address</TableHead>
+                <TableHead className="text-muted-foreground font-semibold">Status</TableHead>
+                <TableHead className="text-right text-muted-foreground font-semibold">Details</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {MOCK_LOGS.map((log) => (
-                <TableRow key={log.id}>
-                  <TableCell className="font-mono text-xs text-muted-foreground">
+                <TableRow key={log.id} className="border-white/5 hover:bg-white/5 transition-colors">
+                  <TableCell className="font-mono text-xs text-muted-foreground/80">
                     {log.date}
                   </TableCell>
-                  <TableCell className="font-medium">{log.action}</TableCell>
-                  <TableCell>{log.user}</TableCell>
-                  <TableCell className="text-muted-foreground">{log.ip}</TableCell>
+                  <TableCell className="font-medium text-foreground">{log.action}</TableCell>
+                  <TableCell className="text-foreground/90">{log.user}</TableCell>
+                  <TableCell className="text-muted-foreground font-mono text-xs">{log.ip}</TableCell>
                   <TableCell>
                     <Badge 
                       variant={
                         log.status === "success" ? "default" : 
                         log.status === "error" ? "destructive" : "outline"
                       }
-                      className="uppercase text-[10px]"
+                      className={`uppercase text-[10px] tracking-wider font-bold ${
+                        log.status === "success" ? "bg-emerald-500/20 text-emerald-500 hover:bg-emerald-500/30 border-emerald-500/20" : 
+                        log.status === "error" ? "bg-red-500/20 text-red-500 hover:bg-red-500/30 border-red-500/20" : 
+                        "bg-yellow-500/20 text-yellow-500 hover:bg-yellow-500/30 border-yellow-500/20"
+                      }`}
                     >
                       {log.status}
                     </Badge>

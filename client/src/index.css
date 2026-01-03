@@ -59,87 +59,55 @@
   }
 }
 
-/* PROFESSIONAL SAAS THEME (Slate & Indigo) */
+/* PREMIUM DARK FUTURISTIC THEME */
 :root {
-  --background: 0 0% 100%; /* White */
-  --foreground: 222 47% 11%; /* Slate 900 */
+  /* Default to Dark Mode values for this specific aesthetic request */
+  --background: 224 71% 4%; /* #030712 - Very Dark Navy */
+  --foreground: 210 40% 98%;
 
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-
-  --primary: 221 83% 53%; /* Blue 600 - Trustworthy & Active */
-  --primary-foreground: 210 40% 98%;
-
-  --secondary: 210 40% 96.1%; /* Slate 100 */
-  --secondary-foreground: 222 47% 11.2%;
-
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%; /* Slate 500 */
-
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222 47% 11.2%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 214.3 31.8% 91.4%; /* Slate 200 */
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221 83% 53%;
-
-  --radius: 0.5rem;
-
-  /* Sidebar - Dark Professional */
-  --sidebar: 222 47% 11%; /* Slate 900 */
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-primary: 221 83% 53%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 217 33% 17%; /* Slate 800 */
-  --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-border: 217 33% 17%;
-  --sidebar-ring: 224.3 76.3% 48%;
-}
-
-.dark {
-  --background: 222 47% 11%; /* Slate 950 */
-  --foreground: 210 40% 98%; /* Slate 50 */
-
-  --card: 222 47% 11%;
+  --card: 224 71% 4%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 222 47% 11%;
+  --popover: 224 71% 4%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 217 91% 60%; /* Blue 500 */
-  --primary-foreground: 222 47.4% 11.2%;
+  --primary: 263 70% 50%; /* Deep Purple/Violet - Modern & Premium */
+  --primary-foreground: 210 40% 98%;
 
-  --secondary: 217.2 32.6% 17.5%; /* Slate 800 */
+  --secondary: 215 28% 17%; /* Dark Blue/Grey */
   --secondary-foreground: 210 40% 98%;
 
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%; /* Slate 400 */
+  --muted: 215 28% 17%;
+  --muted-foreground: 217.9 10.6% 64.9%;
 
-  --accent: 217.2 32.6% 17.5%;
+  --accent: 199 89% 48%; /* Cyan/Electric Blue */
   --accent-foreground: 210 40% 98%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 224.3 76.3% 48%;
+  --border: 215 28% 17%; /* Low contrast border */
+  --input: 215 28% 17%;
+  --ring: 263 70% 50%;
 
-  /* Sidebar - Slightly lighter in dark mode or same */
-  --sidebar: 222 47% 10%; 
+  --radius: 0.75rem; /* More rounded for modern feel */
+
+  /* Sidebar - Blends with background but slightly lighter/translucent */
+  --sidebar: 224 71% 4%; 
   --sidebar-foreground: 210 40% 98%;
-  --sidebar-primary: 217 91% 60%;
-  --sidebar-primary-foreground: 222 47.4% 11.2%;
-  --sidebar-accent: 217.2 32.6% 17.5%;
+  --sidebar-primary: 263 70% 50%;
+  --sidebar-primary-foreground: 210 40% 98%;
+  --sidebar-accent: 215 28% 17%;
   --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-border: 217.2 32.6% 17.5%;
-  --sidebar-ring: 217 91% 60%;
+  --sidebar-border: 215 28% 17%;
+  --sidebar-ring: 263 70% 50%;
+}
+
+/* Enforce dark mode even without .dark class if desired, but let's keep it clean */
+.dark {
+  --background: 224 71% 4%;
+  --foreground: 210 40% 98%;
+  /* ... same as root for this specific "dark default" design */
 }
 
 @layer base {
@@ -147,6 +115,25 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30 selection:text-foreground;
+    /* Add a subtle ambient gradient to the whole body */
+    background-image: 
+      radial-gradient(circle at 15% 50%, hsl(263 70% 50% / 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, hsl(199 89% 48% / 0.08), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-white/5 shadow-xl;
+  }
+  
+  .glass-panel {
+    @apply bg-background/60 backdrop-blur-md border-b border-white/5;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-primary via-purple-400 to-accent;
   }
 }
